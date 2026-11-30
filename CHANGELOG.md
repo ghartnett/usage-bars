@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.2] - 2026-11-30
+
+### Changed
+- In the last hour the countdown shows whole minutes (`↻ 53m`) instead of ticking every second
+  (`↻ 53m56s`).
+
 ## [0.5.1] - 2026-11-30
 
 ### Fixed

@@ -22,13 +22,13 @@ test('tone: green < 50 ≤ yellow < 80 ≤ red', () => {
   assert.equal(tone(80), 'red')
 })
 
-test('untilReset is precise under an hour and coarse beyond', () => {
+test('untilReset counts minutes under an hour and coarser beyond', () => {
   const now = Date.parse('2026-10-05T10:00:00Z')
-  assert.equal(untilReset('2026-10-05T10:12:41Z', now), '12m41s')
+  assert.equal(untilReset('2026-10-05T10:12:41Z', now), '12m')
   assert.equal(untilReset('2026-10-05T12:13:00Z', now), '2h13m')
   assert.equal(untilReset('2026-10-08T14:00:00Z', now), '3d 4h')
   assert.equal(untilReset('2026-10-08T14:00:00Z', now, 'de'), '3T 4h')
-  assert.equal(untilReset('2026-10-05T09:00:00Z', now), '0m00s')
+  assert.equal(untilReset('2026-10-05T09:00:00Z', now), '0m')
   assert.equal(untilReset('not a date', now), '')
   assert.equal(untilReset(undefined, now), '')
 })

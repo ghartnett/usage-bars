@@ -14,7 +14,7 @@
 
 <h3>👉 <code>/plugin marketplace add pepperonas/usage-bars</code> · <code>/plugin install usage-bars@pepperonas</code> — that's it.</h3>
 
-[![version](https://img.shields.io/badge/version-0.5.1-7B4DFF?style=for-the-badge&logo=anthropic&logoColor=white)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.5.2-7B4DFF?style=for-the-badge&logo=anthropic&logoColor=white)](CHANGELOG.md)
 [![node tests](https://img.shields.io/badge/node%20tests-79-2E9E5B?style=for-the-badge&logo=nodedotjs&logoColor=white)](tests)
 [![engine tests](https://img.shields.io/badge/engine%20tests-45-2E9E5B?style=for-the-badge&logo=anthropic&logoColor=white)](hooks)
 [![lines of code](https://img.shields.io/badge/lines%20of%20code-0.9k-4B6BDF?style=for-the-badge&logo=typescript&logoColor=white)](hooks)
@@ -90,7 +90,7 @@
 - **Pace mark `│`** — where you would be if you spread the window evenly. Fill left of the mark: you're fine. Right of it: you're burning faster than the window lasts.
 - **A face that reads your pace** — 😎 ahead of plan · 🙂 on plan · 😬 too fast · 🥵 from 90 % · 💀 at 100 %. It follows *how* you work, not just how full the bar is.
 - **Projection** — from the samples of the current window the mod computes your burn rate; if you'd run dry before the reset you get `⚠ empty ~16:40` (compact: `⚠~16:40`). Silent when you'll make it.
-- **Seconds countdown** — `↻ 2h13m`, and in the last hour `↻ 12m41s`.
+- **Countdown** — `↻ 2h13m`, and in the last hour `↻ 12m`.
 - **Reset, even when idle** — the numbers only change when Claude Code gets an answer. If the window resets while you're away, the mod notices from the reset time, drains the bar to 0 and sparkles: `refuelled ✨`.
 - **Every session shows the same figures** — a session only hears about the limits from its own answers, so an idle one would keep showing old numbers, or zero a window another session already uses. Each session hands what it hears to the others through the mod's store, and every session looks there every 5 seconds.
 - **100 % gets a quip** — `☕ Coffee break – back in 1h12m`, one of seven, stable per window.
@@ -259,6 +259,7 @@ npm run screenshots      # re-render docs/ (needs `npx playwright install chromi
 
 The full history is in [CHANGELOG.md](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+- **0.5.2** — in the last hour the countdown shows whole minutes, `↻ 53m`, instead of ticking every second.
 - **0.5.1** — the 7-day projection waits for hours of samples, and uses the whole-window average until then — no more `⚠~Tue` right after install.
 - **0.5.0** — every style fills with what is used, like `bars`; what is left is the empty part behind it.
 - **0.4.2** — the 7-day sparkline shows the 7-day level, and steady hours no longer show as gaps.

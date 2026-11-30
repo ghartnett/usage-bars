@@ -38,13 +38,13 @@ export function glide(m: Motion | undefined, now: number): number | undefined {
 
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
-/** Time until reset: `12m41s` under an hour, `2h13m`, `3d 4h`. */
+/** Time until reset: `12m` under an hour, `2h13m`, `3d 4h`. */
 export function untilReset(resetsAt: string | undefined, nowMs: number, lang: Lang = 'en'): string {
   if (!resetsAt) return ''
   const at = Date.parse(resetsAt)
   if (Number.isNaN(at)) return ''
   const sec = Math.max(0, Math.ceil((at - nowMs) / 1000))
-  if (sec < 3600) return `${Math.floor(sec / 60)}m${pad2(sec % 60)}s`
+  if (sec < 3600) return `${Math.floor(sec / 60)}m`
   const min = Math.round(sec / 60)
   const h = Math.floor(min / 60)
   if (h < 24) return `${h}h${pad2(min % 60)}m`

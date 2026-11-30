@@ -18,13 +18,13 @@ describe('format', () => {
     expect(tone(50)).toBe('yellow')
     expect(tone(80)).toBe('red')
   })
-  test('untilReset: seconds under an hour, then h/m, then days', async () => {
+  test('untilReset: minutes under an hour, then h/m, then days', async () => {
     const now = Date.parse('2026-10-05T10:00:00Z')
-    expect(untilReset('2026-10-05T10:12:41Z', now)).toBe('12m41s')
+    expect(untilReset('2026-10-05T10:12:41Z', now)).toBe('12m')
     expect(untilReset('2026-10-05T12:13:00Z', now)).toBe('2h13m')
     expect(untilReset('2026-10-08T14:00:00Z', now)).toBe('3d 4h')
     expect(untilReset('2026-10-08T14:00:00Z', now, 'de')).toBe('3T 4h')
-    expect(untilReset('2026-10-05T09:00:00Z', now)).toBe('0m00s')
+    expect(untilReset('2026-10-05T09:00:00Z', now)).toBe('0m')
     expect(untilReset(undefined, now)).toBe('')
   })
   test('barWidth stays within 6..24', async () => {
