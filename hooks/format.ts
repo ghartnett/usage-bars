@@ -63,7 +63,7 @@ export function clockTime(ms: number, nowMs: number, lang: Lang = 'en'): string 
 /** The short form for compact rows: `17:30` today, `Mon` further out. */
 export function shortClock(ms: number, nowMs: number, lang: Lang = 'en'): string {
   const full = clockTime(ms, nowMs, lang)
-  return full.includes(' ') ? full.split(' ')[0] : full
+  return full.split(' ')[0] ?? full
 }
 
 export const percentText = (p: number) => `${Math.round(p)}%`.padStart(4)
