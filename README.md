@@ -14,7 +14,7 @@
 
 <h3>👉 <code>/plugin marketplace add pepperonas/usage-bars</code> · <code>/plugin install usage-bars@pepperonas</code> — that's it.</h3>
 
-[![version](https://img.shields.io/badge/version-0.5.0-7B4DFF?style=for-the-badge&logo=anthropic&logoColor=white)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.5.1-7B4DFF?style=for-the-badge&logo=anthropic&logoColor=white)](CHANGELOG.md)
 [![node tests](https://img.shields.io/badge/node%20tests-79-2E9E5B?style=for-the-badge&logo=nodedotjs&logoColor=white)](tests)
 [![engine tests](https://img.shields.io/badge/engine%20tests-45-2E9E5B?style=for-the-badge&logo=anthropic&logoColor=white)](hooks)
 [![lines of code](https://img.shields.io/badge/lines%20of%20code-0.9k-4B6BDF?style=for-the-badge&logo=typescript&logoColor=white)](hooks)
@@ -259,6 +259,7 @@ npm run screenshots      # re-render docs/ (needs `npx playwright install chromi
 
 The full history is in [CHANGELOG.md](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
+- **0.5.1** — the 7-day projection waits for hours of samples, and uses the whole-window average until then — no more `⚠~Tue` right after install.
 - **0.5.0** — every style fills with what is used, like `bars`; what is left is the empty part behind it.
 - **0.4.2** — the 7-day sparkline shows the 7-day level, and steady hours no longer show as gaps.
 - **0.4.1** — every session shows the same, current figures; an idle one no longer shows old numbers or a 0 % window.
