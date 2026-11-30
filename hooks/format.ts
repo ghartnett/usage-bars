@@ -60,11 +60,17 @@ export function clockTime(ms: number, nowMs: number, lang: Lang = 'en'): string 
   return `${wd} ${hm}`
 }
 
+/** The short form for compact rows: `17:30` today, `Mon` further out. */
+export function shortClock(ms: number, nowMs: number, lang: Lang = 'en'): string {
+  const full = clockTime(ms, nowMs, lang)
+  return full.includes(' ') ? full.split(' ')[0] : full
+}
+
 export const percentText = (p: number) => `${Math.round(p)}%`.padStart(4)
 
 /** Bar width so both segments fit the line: 6 to 24 cells. */
 export function barWidth(columns: number): number {
-  // per segment: label 3 + bar + "100%" 5 + " ↻ 12m41s" 9 + face 3 + gap 3
+  // per segment: label 3 + bar + "100%" 5 + " ↻ 12m41s" 9 + face 3 + 3 (the 1-cell gap, plus slack)
   const fixed = 3 + 5 + 9 + 3 + 3
   return clamp(Math.floor(columns / 2) - fixed, 6, 24)
 }
